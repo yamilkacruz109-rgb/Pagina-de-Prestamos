@@ -1,0 +1,6 @@
+.estado-pagada, .estado-saldado, .estado-activo { background: #dcfce7; color: #166534; }
+.estado-vencida, .estado-anulado { background: #fee2e2; color: #b91c1c; }
+.estado-parcial { background: #fef3c7; color: #92400e; }
+.estado-pendiente, .estado-renovado, .estado-inactivo { background: #f3f4f6; color: var(--texto-suave); }
+.estado-cancelado { background: #f3f4f6; color: var(--texto-suave); }
+.estado-pagado    { background: #dcfce7; color: #166534; }

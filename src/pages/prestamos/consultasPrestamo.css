@@ -1,0 +1,8 @@
+.resumen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.dato { border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.dato span { font-size: 12px; color: var(--texto-suave); text-transform: uppercase; }
+.dato strong { font-size: 17px; }
+.dato.alerta strong { color: var(--peligro); }
+.tabla-scroll { overflow-x: auto; }
+.cabecera-prestamo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabecera-prestamo p { margin: 4px 0 0; color: var(--texto-suave); }
