@@ -7,9 +7,7 @@ const ESTADOS_CIVILES = ['Soltero/a', 'Casado/a', 'Unión libre', 'Divorciado/a'
 
 export default function CamposPersona({
     valor, onCambio, errores = {}, tipos, nacionalidades, documentoBloqueado = false, onDocumentoBlur /*Qué hacer al salir del campo cédula (buscar el garante)*/,
-})
-
-{
+}) {
     const tipo = tipos.find((t) => t.id === Number(valor.tipo_documento_id))
     // Busca el tipo de documento elegido; Number() porque el select devuelve texto "1" y el id es número 1
     const cambiar = (campo) => (e) => onCambio({ ...valor, [campo]: e.target.value })
@@ -20,7 +18,7 @@ export default function CamposPersona({
     <div className="grid-2">
         <Select
             etiqueta="Tipo de documento"
-            opciones={tipos.map((t) => ({ valor: t.id, texto: t.nombre }))} // Convierte los tipos al formato { valor, texto }
+            opciones={tipos.map((t) => ({ valor: t.id, texto: t.nombre }))} 
             value={valor.tipo_documento_id}
         
             onChange={(e) => onCambio({ ...valor, tipo_documento_id: e.target.value, numero_documento: '' })} // Al cambiar de tipo, borra el número porque la máscara es distinta

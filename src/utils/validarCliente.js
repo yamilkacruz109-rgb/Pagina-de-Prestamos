@@ -39,6 +39,8 @@ function camposPersona(p, tipos) {
     fecha_nacimiento: validarFechaNacimiento(p.fecha_nacimiento),
     estado_civil: req(p.estado_civil),
     correo: validarCorreo(p.correo),
+    estado: req(p.estado),
+
     })
 }
 const camposDireccion = (p) =>

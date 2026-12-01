@@ -47,10 +47,10 @@ export const tiposDocumento = crearServicioCatalogo('/tipos-documento', [
 ])
 
 export const nacionalidades = crearServicioCatalogo('/nacionalidades', [
-    { id: 1, nombre: 'Dominicana', estado: 'Activo' },
-    { id: 2, nombre: 'Haitiana', estado: 'Activo' },
-    { id: 3, nombre: 'Venezolana', estado: 'Activo' },
-    { id: 4, nombre: 'Colombiana', estado: 'Activo' },
+    { id: 1, nombre: 'Dominican@', estado: 'Activo' },
+    { id: 2, nombre: 'Haitian@', estado: 'Activo' },
+    { id: 3, nombre: 'Venezolan@', estado: 'Activo' },
+    { id: 4, nombre: 'Colombian', estado: 'Activo' },
     { id: 5, nombre: 'Estadounidense', estado: 'Activo' },
 ])
 

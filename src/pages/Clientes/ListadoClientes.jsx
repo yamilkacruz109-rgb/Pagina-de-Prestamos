@@ -14,7 +14,6 @@ import { buscarClientes, obtenerCliente } from '../../services/clientes'
 import { clienteVacio } from '../../utils/modelos'
 import { mensajeDeError } from '../../utils/errores'
 
-
 const columnas = [
     { clave: 'documento', titulo: 'Documento' },
     { clave: 'nombres', titulo: 'Nombres' },
@@ -36,13 +35,13 @@ export default function ListadoClientes() {
     const [mensaje, setMensaje] = useState(null)
 
     // consulta
-    const [texto, setTexto] = useState('')          // lo que escribes en el buscador
+    const [texto, setTexto] = useState('')          // lo que se escribe en el buscador
     const [filas, setFilas] = useState([])          // resultados de la búsqueda
     const [cargando, setCargando] = useState(false) // spinner mientras busca
     const [error, setError] = useState('')          // error de la búsqueda
     const [elegida, setElegida] = useState(null)    // fila marcada en la tabla
 
-    // busca cada vez que cambia el texto (espera 300 ms)
+    // busca cada vez que cambia el texto (espera 300 milisegundos)
     useEffect(() => {
     let vigente = true
     const espera = setTimeout(async () => {
@@ -60,11 +59,11 @@ export default function ListadoClientes() {
     return () => { vigente = false; clearTimeout(espera) }
     }, [texto])
 
-    // "+ Nuevo cliente": abre el formulario vacío y oculta el buscador
+    // "Nuevo cliente": abre el formulario vacío y oculta el buscador
     function nuevo() {
     setMensaje(null)
     setElegida(null)
-    setTexto('')                                            // limpia el buscador
+    setTexto('')  // limpia el buscador
     setFormulario({ clave: `nuevo-${Date.now()}`, datos: clienteVacio() })
     }
 
@@ -141,7 +140,11 @@ export default function ListadoClientes() {
             <div className="acciones">
             <Button variante="secundario" onClick={volverALista}>← Volver a la lista</Button>
             </div>
-            <FormularioCliente key={formulario.clave} inicial={formulario.datos} />
+            <FormularioCliente
+            key={formulario.clave}
+            inicial={formulario.datos}
+            onCancelar={volverALista}
+            />
         </>
         )}
     </>

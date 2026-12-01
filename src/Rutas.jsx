@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import MenuLateral from './layouts/MenuLateral'                  
 import PantallaInicio from './pages/PantallaInicio'              
-import Error404 from './pages/Error404'                          
+import Error404 from './components/feedback/Error404.jsx'                          
 import ListadoClientes from './pages/Clientes/ListadoClientes'   
 import PaginaCatalogo from './pages/catalogos/PaginaCatalogo'    
 import { CATALOGOS } from './pages/catalogos/catalogosConfig'   

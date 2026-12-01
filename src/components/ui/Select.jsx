@@ -4,7 +4,7 @@ export default function Select({ etiqueta, opciones, error, placeholder = 'Selec
     <label className="campo">
         <span>{etiqueta}</span>
         <select className={error ? 'invalido' : ''} {...resto}> {/* Si hay error, se agrega la clase 'invalido' para pintar el borde de rojo */}
-        <option value="">{placeholder}</option>  {/* Opción vacía: obliga al usuario a elegir algo de la lista */}
+        <option value="" disabled>{placeholder}</option>  {/* Opción vacía y deshabilitada: solo sirve de ayuda, no se puede elegir */}
         {opciones.map((o) => (
             <option key={o.valor} value={o.valor}>{o.texto}</option>
         ))}

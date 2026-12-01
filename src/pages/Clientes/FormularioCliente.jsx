@@ -8,9 +8,7 @@ import Loading from '../../components/feedback/Loading'
 import CamposPersona from '../../components/clientes/CamposPersona'
 import EditorTelefonos from '../../components/clientes/EditorTelefonos'
 import SeccionGarante from '../../components/clientes/SeccionGarante'
-import {
-    CamposDireccion, CamposLaborales, SeccionCredito, SeccionFamiliares, SeccionReferencias,
-} from '../../components/clientes/Secciones'
+import { CamposDireccion, CamposLaborales, SeccionCredito, SeccionFamiliares, SeccionReferencias, } from '../../components/clientes/Secciones'
 import { tiposDocumento, nacionalidades } from '../../services/catalogos'
 import { buscarPorDocumento, guardarCliente } from '../../services/clientes'
 import { completar } from '../../utils/modelos'
@@ -31,7 +29,7 @@ const PESTANAS = [
 
 const ESTADOS = [{ valor: 'Activo', texto: 'Activo' }, { valor: 'Inactivo', texto: 'Inactivo' }]
 
-export default function FormularioCliente({ inicial }) {
+export default function FormularioCliente({ inicial, onCancelar }) {
     const [datos, setDatos] = useState(() => completar(inicial))
     const [errores, setErrores] = useState({})
     const [activa, setActiva] = useState('generales')
@@ -80,17 +78,27 @@ export default function FormularioCliente({ inicial }) {
     setGuardando(true)                                     // desactiva el botón mientras guarda
     setMensaje(null)
     try {
-        await guardarCliente(datos)                        // guarda cliente + teléfonos + garante + laboral + referencias
-        setDatos(completar({}))                            // LIMPIA todos los campos del formulario
+        await guardarCliente(datos)                   // guarda cliente + teléfonos + garante + laboral + referencias
+        setDatos(completar({}))                            // limpia todos los campos del formulario
         setErrores({})                                     // borra los errores rojos
         setActiva('generales')                             // vuelve a la primera pestaña
         setMensaje({ tipo: 'ok', texto: 'Cliente guardado correctamente.' })
+        onCancelar?.()
     } catch (e) {
-        const detalle = e.campos ? Object.values(e.campos).join('. ') : ''   // errores que manda el servidor
+        const detalle = e.campos ? Object.values(e.campos).join('. ') : ''   
         setMensaje({ tipo: 'error', texto: [mensajeDeError(e), detalle].filter(Boolean).join(' - ') })
     } finally {
         setGuardando(false)                                // vuelve a activar el botón
     }
+    }
+
+    //esta funcion es para limpiar el modal y cerrarlo
+    function cancelar() {
+    setDatos(completar({}))      // vacía todos los campos
+    setErrores({})               // quita los errores rojos
+    setActiva('generales')       // vuelve a la primera pestaña
+    setMensaje(null)             // borra el aviso
+    onCancelar?.()               
     }
 
     const pestanas = PESTANAS.map((p) => ({ ...p, errores: Object.keys(errores[p.id] ?? {}).length }))
@@ -140,7 +148,12 @@ export default function FormularioCliente({ inicial }) {
         )}
         </Tarjeta>
         <div className="barra-guardar">
-        <Button disabled={guardando} onClick={guardar}>{guardando ? 'Guardando…' : 'Guardar cliente'}</Button>
+        <Button type="button" disabled={guardando} onClick={guardar}>
+            {guardando ? 'Guardando…' : 'Guardar cliente'}
+        </Button>
+        <Button variante="secundario" type="button" onClick={cancelar}>
+            Cancelar
+        </Button>
         </div>
     </>
     )
